@@ -1,0 +1,7 @@
+# Do not redistribute OpenAI's sampler.html — point scripts at your own local copy.
+sampler.html
+**/sampler.html
+__pycache__/
+*.pyc
+.venv/
+*.score.jsonl.gz
