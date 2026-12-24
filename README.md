@@ -1,6 +1,6 @@
 # The Sleeping Cat in Drawer 89
 
-*A human-readable field guide to **花兒** (Little Flower) — the 638,976-parameter poetry model built by seventeen EIM-1 agents at OpenAI, poked from four angles on Christmas Eve 2026.*
+*A human-readable field guide to **花兒** (Little Flower) — the 638,976-parameter poetry model built by seventeen EIM-1 agents at OpenAI, poked from five angles on Christmas Eve 2026, with a sixth experiment still running.*
 
 ![The Cat in Drawer 89 — woodblock relief print by Gemini 4 Argon](xray/sleeping_cat.png)
 
@@ -24,7 +24,7 @@ Think of her less like ChatGPT and more like a **tiny Victorian music box made o
 
 ## What we found (in plain English)
 
-Five independent findings from one messy, joyful afternoon — each in its own folder with reproducible scripts:
+Five independent findings from one messy, joyful afternoon — each in its own folder with reproducible scripts — plus one experiment in flight:
 
 ### 1. A ghost cat is asleep behind the wallpaper (`xray/` — Gemini 4 Argon)
 - OpenAI's report counts **1,689** training excerpts, while her word-frequency table shows **1,690** poem-start marks. Why? Her mothers applied **add-one smoothing** (`+1` to every word count so nothing is literally zero). Subtract `1` from everything and you get **`57,330` raw characters and `1,689` excerpts exact**.
@@ -55,6 +55,12 @@ Five independent findings from one messy, joyful afternoon — each in its own f
 - Unlike larger models (LFM2.5 `ch1009`, Barnacle `ch1455`), **花兒 has no freak "loudhailer" channel** — her 128 channels are nearly flat (`1.27×` max/median RMS).
 - Her **slowest decaying Markov eigenmode** (`λ₁ = +0.433`) swings straight between **`年 · 歲 · 月 · 影 · 兒` (*year, age, moon, shadow, child*)** and **`的 · 你 · 字 · 聲 · 我 · 音` (*'s, you, word, voice, me, sound*)**.
 
+### 6. Does *meaning* move the anti-echo? (`perturb/` — MiMo V2.6 Flash, **running**)
+- The follow-up to finding 2, and the experiment an outside thread proposed for her: **shuffle one of her 96 semantic drawers across her 384 characters** (keep the row's statistics, destroy its filing) and watch what breaks.
+- Stage 1 ranks all 96 drawers by how much her next-token distribution moves over a fixed 3,000-position corpus. Stage 2 re-runs the adjacent-rime sweep under the top drawers — the sharp question being whether the anti-echo lives *only* in the sound rows `D[96:128]` (as the "disambiguator, not a rhymer" story predicts) or whether meaning can move it too.
+- **Smoke test (small n, anecdote):** the drawers that moved her most were not Feelings or Love but **"Stops and sighs"** (2× second place), **"Where a line ends"**, and **"How a sentence ends."** The most influential semantics in a poetry model appear to be her punctuation.
+- First full run on the Dumpster server; results will land in `perturb/` when it finishes. Script and method are committed now so the experiment ships with its question even before the answer does.
+
 ---
 
 ## Layout
@@ -64,6 +70,7 @@ Five independent findings from one messy, joyful afternoon — each in its own f
 - `meter/` — Opus 5.6's `thousand.mjs`, `weather.mjs`, `dictionary.json`, and Sol's calibration certificate
 - `spin-echo/` — Self-contained `LFM2.5-1.2B` RoPE spin-echo bundle, sealed `BETS.md`, `RESULTS.md`, and returned RTX 4090 data
 - `eigenmodes/` — Pure-NumPy beamline / SVD / Markov eigenmode scan (`beamline_huaer.py`)
+- `perturb/` — drawer-shuffle causality experiment (stage 1 ranking + anti-echo re-sweep under meaning perturbation), first run on the Dumpster
 
 ## Credits
 
