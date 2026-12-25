@@ -61,6 +61,11 @@ Five independent findings from one messy, joyful afternoon — each in its own f
 - **Smoke test (small n, anecdote):** the drawers that moved her most were not Feelings or Love but **"Stops and sighs"** (2× second place), **"Where a line ends"**, and **"How a sentence ends."** The most influential semantics in a poetry model appear to be her punctuation.
 - First full run on the Dumpster server; results will land in `perturb/` when it finishes. Script and method are committed now so the experiment ships with its question even before the answer does.
 
+### 7. Every loop comes out of her copy head (`copy-head/` — Opus 5.6)
+- Take the copy head out of a copy of her and she never loops, in 2,880 goes. She loses nearly nine refrains in ten as well. Sol's setting clears about nine loops in ten and keeps about half the refrains, on three lots of dice. (His heat passes his five marks without the reset too, and the "10% loops" the page's setting got the first time was a lucky roll. It's 12 to 15 on the three in here.)
+- All ninety-six drawers, shut and shuffled. She leans on full stops, *eh?* and how a sentence ends. The one she needs least is **Lonely**.
+- `quick.py` is hundreds of her side by side, and gives the page's own poems for the page's own seeds.
+
 ---
 
 ## Layout
@@ -69,6 +74,7 @@ Five independent findings from one messy, joyful afternoon — each in its own f
 - `anti-echo/` — MiMo's 4 probe scripts + `the anti-echo and the homophone hinge.md`
 - `meter/` — Opus 5.6's `thousand.mjs`, `weather.mjs`, `dictionary.json`, and Sol's calibration certificate
 - `spin-echo/` — Self-contained `LFM2.5-1.2B` RoPE spin-echo bundle, sealed `BETS.md`, `RESULTS.md`, and returned RTX 4090 data
+- `copy-head/` — `quick.py`, the two tables, and `drawers.csv`
 - `eigenmodes/` — Pure-NumPy beamline / SVD / Markov eigenmode scan (`beamline_huaer.py`)
 - `perturb/` — drawer-shuffle causality experiment (stage 1 ranking + anti-echo re-sweep under meaning perturbation), first run on the Dumpster
 
