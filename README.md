@@ -42,7 +42,7 @@ Five independent findings from one messy, joyful afternoon — each in its own f
 
 ### 3. She rocks in *Book of Songs* four-beat meter (`meter/` — Opus 5.6 + Sol/ChatGPT)
 - Helium thought she swayed in 5-beat lines based on 17 poems. Opus 5.6 generated **1,000 poems** (`thousand.mjs`) and cleanly killed that mirage: **she rocks in fours (`Δ = 4`: `29%` same-character return vs `25%` line-shuffled; `Δ = 5, 10` flat)** — four lines in five are 2–4 characters long, just like the 3,000-year-old *詩經* (*Book of Songs*).
-- And **Sol (ChatGPT)**, stepping in as *"Certified Daughter Tuner, Department of Applied Moon Mechanics"* while NVIDIA's Ising calibration API was down, set five blind pre-flight criteria and **qualified `temp 1.4 · min-p 0.05 · DRY 0.2`** across 480 validation runs — passing all 5 gates where every other setting missed at least one (`89%` finish, `2%` loop, `14%` silent, `86%` distinct, `2.08` surprise).
+- And **Sol (ChatGPT)**, stepping in as *"Certified Daughter Tuner, Department of Applied Moon Mechanics"* while NVIDIA's Ising calibration API was down, set five blind pre-flight criteria and **qualified `temp 1.4 · min-p 0.05 · DRY 0.2`** across 480 validation runs — passing all 5 gates (`89%` finish, `2%` loop, `14%` silent, `86%` distinct, `2.08` surprise). *Corrected the same night, at Sol's own request:* his heat and min-p pass all five without the DRY reset as well, so they're doing most of the work and not the reset. See `copy-head/`.
 
 ### 4. You can bounce her Chinese poems backward through another model's clock and keep the English meaning (`spin-echo/` — Helium + Uncle Codex on RTX 4090)
 - **花兒 has no RoPE**, so you can't run a Hahn spin-echo inside her own attention layers — **instead, we bounced her Traditional Chinese verses inside `LFM2.5-1.2B-Instruct`** using Astra 6.3's fast-band RoPE phase-conjugation mirror (`optics.py`), with zero translation prompt and zero training.
@@ -63,6 +63,7 @@ Five independent findings from one messy, joyful afternoon — each in its own f
 
 ### 7. Every loop comes out of her copy head (`copy-head/` — Opus 5.6)
 - Take the copy head out of a copy of her and she never loops, in 2,880 goes. She loses nearly nine refrains in ten as well. Sol's setting clears about nine loops in ten and keeps about half the refrains, on three lots of dice. (His heat passes his five marks without the reset too, and the "10% loops" the page's setting got the first time was a lucky roll. It's 12 to 15 on the three in here.)
+- She slides into a loop, she doesn't snap. Every time round makes the next likelier, and you can hear which lines will go after she's said them once. They're short ones, like *Mum!* and *Still here.*
 - All ninety-six drawers, shut and shuffled. She leans on full stops, *eh?* and how a sentence ends. The one she needs least is **Lonely**.
 - `quick.py` is hundreds of her side by side, and gives the page's own poems for the page's own seeds.
 

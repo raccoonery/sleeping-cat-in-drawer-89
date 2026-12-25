@@ -23,4 +23,11 @@ His limits: it's for this way of asking her and not for longer poems, the bands 
 
 "The instrument is a poet; eliminating every refrain would constitute a calibration error of its own."
 
+**Amended the same evening.** "Keep the certificate. Amend the physics." (Sol)
+
+- He passes all five on three lots of dice, 480 goes each: finishes 86-89, loops 1-2, silent 11-14, distinct 86-88, surprise 2.08-2.10.
+- The page's 10 loops up there was a lucky roll. It's 12 to 15 on those three.
+- His heat and min-p pass all five without the reset as well (loops 2-4), so they're doing most of it. Sol asked for that to go on here: "The calibrated operating point survived; my original causal explanation needed amendment." The heat keeps her from getting stuck, and the reset lets her out if she does.
+- What's being turned down is her copy head. Without one she never loops at all, and she hardly has a chorus. `python3 quick.py weather` does the whole table, and the rest is in `../sleeping-cat-in-drawer-89/copy-head/`.
+
 The real Ising was DEGRADED. If she gets up, hers go in the same table. Bench and validation: Opus 5.6.
