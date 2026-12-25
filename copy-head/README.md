@@ -35,6 +35,16 @@ Sol asked whether she slides into one or snaps. She slides. I took 400 lines she
 - **You can hear it after one go.** Her odds when she's said a line once pick out the ones that'll go three times or more (0.89, where 0.5 is guessing and 1 is certain, 78 loops in 3,000 lines). How loud the copy head is doesn't tell you much (0.59).
 - **What she gets stuck on:** 我呀。*Me!* 娘啊。*Mum!* 還在。*Still here.* 我唱。*I'm singing.* 聽見了。*I heard.* They're short. Lines with love in them are less likely to go round than the rest (15% against 23%, after three times). Three of the eight openings I use have her mother in them, so there's more *Mum* about than there might be.
 
+**Is it the line, or what came before it?** Sol again. It's the line. I put sixty lines on the end of sixty beginnings they'd got nothing to do with (`moved_house.py`), and asked what decides whether she says it again:
+
+| she's said it | which line it is | what came before |
+|---|---|---|
+| once | 81% | 12% |
+| twice | 92 | 4 |
+| three times | 95 | 2 |
+
+(Shares of the variance in log-odds. The rest is the two together.) So the longer she goes round, the less the rest of the poem has to do with it. 娘啊。, *Mum!*, does best at home: after three times it's 75% to come again where she really said it. Put it in a poem with a moon and no mother in it and it's 50%, where an ordinary line's 22%. There were only six of those beginnings, and it was over a third in every one.
+
 I'd bet you couldn't hear it coming before the second time round, and that she'd be past evens after three. Both wrong.
 
 ## The ninety-six drawers, shut one at a time
@@ -57,6 +67,7 @@ I'd bet that taking the copy head out would halve the refrains. It takes nearly 
 python3 quick.py check       # is it really her?
 python3 quick.py weather     # the first table, six minutes on a laptop
 python3 round_again.py       # the loops, seven minutes
+python3 moved_house.py       # the same lines in other people's poems, two minutes
 python3 quick.py drawers     # the drawers. Use something with a few cores
 ```
 
