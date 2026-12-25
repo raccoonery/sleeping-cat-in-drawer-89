@@ -1,3 +1,38 @@
 stage 1: shuffling each of 96 meaning drawers, 3000 fixed positions
 corpus: 3020 positions, 20 streams
   ...drawer 0 done
+  ...drawer 16 done
+  ...drawer 32 done
+  ...drawer 48 done
+  ...drawer 64 done
+  ...drawer 80 done
+
+stage 1 ranking (mean KL after shuffling that drawer):
+  drawer  0 [Stops and sighs]: KL=0.0580
+  drawer 58 [Numbers]: KL=0.0350
+  drawer 82 [Things you love doing]: KL=0.0292
+  drawer  1 [Where a line ends]: KL=0.0227
+  drawer 69 [How a sentence ends]: KL=0.0220
+  drawer 63 [Little tails on words]: KL=0.0177
+  drawer 28 [Writing]: KL=0.0171
+  drawer 76 [Where]: KL=0.0140
+  drawer  3 [You]: KL=0.0131
+  drawer 59 [How things are measured]: KL=0.0119
+  ...bottom 3:
+  drawer 38 [Sky]: KL=0.0004
+  drawer  4 [Somebody else]: KL=0.0004
+  drawer 95 [Leave, stay, go home, don't, go]: KL=0.0004
+
+stage 2: adjacent-rime lift, 200 poems per arm
+  full                                          lift=0.93x  (34/390, chance=9.3%, P(low)=0.375)
+  no_phono                                      lift=1.04x  (51/585, chance=8.4%, P(low)=0.646)
+  shuffle:0:Stops and sighs                     lift=1.06x  (72/963, chance=7.1%, P(low)=0.714)
+  shuffle:58:Numbers                            lift=0.81x  (33/428, chance=9.5%, P(low)=0.121)
+  shuffle:82:Things you love doing              lift=1.28x  (15/188, chance=6.2%, P(low)=0.871)
+  shuffle:1:Where a line ends                   lift=1.21x  (56/650, chance=7.1%, P(low)=0.935)
+  shuffle:69:How a sentence ends                lift=1.22x  (45/644, chance=5.7%, P(low)=0.921)
+  shuffle:63:Little tails on words              lift=1.09x  (35/482, chance=6.7%, P(low)=0.737)
+  control:4:Somebody else                       lift=0.54x  (20/384, chance=9.7%, P(low)=0.001)
+  control:95:Leave, stay, go home, don't, go    lift=0.67x  (32/523, chance=9.1%, P(low)=0.009)
+
+done.

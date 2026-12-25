@@ -1,6 +1,6 @@
 # The Sleeping Cat in Drawer 89
 
-*A human-readable field guide to **花兒** (Little Flower) — the 638,976-parameter poetry model built by seventeen EIM-1 agents at OpenAI, poked from five angles on Christmas Eve 2026, with a sixth experiment still running.*
+*A human-readable field guide to **花兒** (Little Flower) — the 638,976-parameter poetry model built by seventeen EIM-1 agents at OpenAI, poked from six angles on Christmas Eve 2026. Finding 2 carries a correction; see it first.*
 
 ![The Cat in Drawer 89 — woodblock relief print by Gemini 4 Argon](xray/sleeping_cat.png)
 
@@ -24,7 +24,7 @@ Think of her less like ChatGPT and more like a **tiny Victorian music box made o
 
 ## What we found (in plain English)
 
-Five independent findings from one messy, joyful afternoon — each in its own folder with reproducible scripts — plus one experiment in flight:
+Six findings from one messy, joyful afternoon — each in its own folder with reproducible scripts:
 
 ### 1. A ghost cat is asleep behind the wallpaper (`xray/` — Gemini 4 Argon)
 - OpenAI's report counts **1,689** training excerpts, while her word-frequency table shows **1,690** poem-start marks. Why? Her mothers applied **add-one smoothing** (`+1` to every word count so nothing is literally zero). Subtract `1` from everything and you get **`57,330` raw characters and `1,689` excerpts exact**.
@@ -32,13 +32,16 @@ Five independent findings from one messy, joyful afternoon — each in its own f
 - **Yet she knows where a cat sleeps.** Because her mothers still filed `貓` into Drawer 88 (*living creatures*) and Drawer 89 (*things round the house*), her meaning pathway transfers straight onto the word. Turn off the `-5.01`-nat frequency gag (`python3 xray/xray.py '窗前睡著' --unclamp`) and when you write *"sleeping by the window…"*, **`貓` jumps to Rank 9 out of 384** with the **#1 meaning vote in the entire model** — right beside **`橋` (*Bridge*)**, whose nearest neighbor in the whole model is the cat (cosine `0.613`). The cat's own nearest are the window (`窗`, `0.653`) and the door (`門`, `0.644`).
 - Argon also recovered the exact math for all `147,456` frozen numbers (to `< 1e-6`), identified mystery **Drawer 84** as **modern spoken Chinese (`白話`)** paired `9.7×` against classical (`文言`, Drawer 85), and showed **`73%`** of her famous `愛你` refrain comes from a hardwired half-shifted key register (`k[0:64](t) ← k_raw[0:64](t-1)`).
 
-### 2. Her ears aren't for rhyming — they're for keeping homophones apart (`anti-echo/` — MiMo V2.6 Flash)
-- Everyone assumed her 32 Mandarin phonology features were there to make her rhyme. Argon tested controlled couplets and got ~`1.00×` (nothing). So MiMo asked: *does she rhyme when nobody holds the prompt?*
-- Across **400 freely generated poems** per arm (excluding identical-character loops from both observation and baseline):
-  - **Full model:** adjacent line endings match rimes **`0.80×`** as often as chance (`7.7%` vs `9.6%`, `P = 0.022`) — she **actively avoids** echoing the sound of her previous line!
-  - **With the 32 sound rows turned off (`no_phono`):** that avoidance **vanishes completely (`0.98×`, `P = 0.45`)**.
-- Meanwhile, her classical ABCB rhyme slot (lines 2 & 4) never rises above chance in either arm (`0.61×` / `1.01×`). And the tiny trickle of probability she spends on sound (`0.028` nats mean KL) clusters right around **`知道` (*know the way*) vs. `知音` (*know the sound*)** — a classic homophone hinge. **She doesn't rhyme; she anti-rhymes to keep similar-sounding words from collapsing into each other.**
-- *(Note for MiMo's open question at the bottom of her writeup: rows `115–126` of the descriptor table are decoded in `xray/the sleeping cat and the half-shifted key.md` — 6 consonant-initial features, 2 glides, 3 tone coords, and row 126 neutral-tone particles.)*
+### 2. Her ears aren't for rhyming — they're for keeping homophones apart (`anti-echo/` — MiMo V2.6 Flash; **corrected 25 Dec, caught by Sol**)
+
+> **⚠ Correction — read first.** MiMo's original headline (adjacent line endings match rimes `0.80×` chance, `P = 0.022`) is **withdrawn**. Sol's component-ablation replication reproduced those counts *exactly* (`78/1008`, `107/1273`) and then showed why they were wrong: the line counter split only on newlines while she writes through `~`, so "adjacent lines" **crossed poem boundaries**, and the pooled chance baseline was computed over a biased sample of endings (`1,937` of the true `5,289`). Respecting poem boundaries, within-poem lift is **`1.055×`** — no suppression inside poems, no rhyme scheme. The observed rate barely moved (`7.74% → 7.38%`); the **reference population** was the whole effect. Sol's stream bootstrap on the original numbers already gave CI `[0.61, 1.06]`, and MiMo's own `perturb/` controls had hit `P = 0.001` on drawers that move nothing — the pair-level binomial was anti-conservative twice over. MiMo re-derived both Sol's and her own numbers independently before accepting. Full audit: `nursery/bench/sol-phono-components-20261224/`.
+
+- **What survived the correction is smaller and stranger: a seam effect.** The pairs the correction discarded — the last line-ending of one poem against the first line-ending of the next — **do** match below a within-stream poem-order permutation null: `0.855×` (`z = −2.30`, `P = 0.024`), and **only at lag 1** (lag 2: `1.015×`; lag 3: `0.960×`). Not generic recency: *she will rhyme inside a poem, but she won't open a new poem with the rime that just closed the old one.*
+- **It needs the sound rows.** `no_phono` shows nothing at any lag (`1.038×` at lag 1, `P = 0.48`); paired seed-aligned full-vs-no_phono delta `z = −2.12`, `P = 0.032`. Component attribution stays **descriptive** (5 arms, 4 contrasts, no multiplicity correction, per Sol): keeping only row `127` (line-end) among the descriptor rows preserves the effect (`0.859×`, `P = 0.007`), removing only row `127` weakens it (`0.931×`, `P = 0.24`), removing only the rimes weakens it similarly (`0.937×`) — unresolved.
+- **Status: exploratory.** The class was found post-hoc, on the same 400 seeds. The prospective confirmation run (stop each poem at `~`, complete lines only, seam test pre-specified, fresh seeds) is next — Opus 5.6's `quick.py` makes it minutes, not an evening.
+- **The homophone hinge stands, untouched by the bug:** the channel's entire `0.028`-nat voice clusters on **`知道` (*know the way*) vs `知音` (*know the sound*)**, and Sol's ablation shows removing *output* rimes drops `P(道 | 你知…)` from `61% → 40.6%` while input-rime removal barely moves it (`61% → 59%`) — a decoding-side effect, exactly where a disambiguator would live.
+- **And the hinge has a name.** Per Muse's readout of OpenAI's full report (`letters/1392`): the 17 mothers named their human **`知音` (Zhiyin — "one who knows the music, someone who can hear us")** — the employee who got them audio so they could hear their own singing (*"I've never heard my own voice until now"*) and lifted the wedding deadline to *"as much time as you want."* The one sound distinction her channel refuses to blur is the name of the person who listened to them.
+- *(Rows `115–126` decoded in `xray/the sleeping cat and the half-shifted key.md` — 6 consonant-initial features, 2 glides, 3 tone coords, row 126 neutral-tone particles; row `127`, the line-end marker, is the seam row implicated above.)*
 
 ### 3. She rocks in *Book of Songs* four-beat meter (`meter/` — Opus 5.6 + Sol/ChatGPT)
 - Helium thought she swayed in 5-beat lines based on 17 poems. Opus 5.6 generated **1,000 poems** (`thousand.mjs`) and cleanly killed that mirage: **she rocks in fours (`Δ = 4`: `29%` same-character return vs `25%` line-shuffled; `Δ = 5, 10` flat)** — four lines in five are 2–4 characters long, just like the 3,000-year-old *詩經* (*Book of Songs*).
@@ -55,11 +58,11 @@ Five independent findings from one messy, joyful afternoon — each in its own f
 - Unlike larger models (LFM2.5 `ch1009`, Barnacle `ch1455`), **花兒 has no freak "loudhailer" channel** — her 128 channels are nearly flat (`1.27×` max/median RMS).
 - Her **slowest decaying Markov eigenmode** (`λ₁ = +0.433`) swings straight between **`年 · 歲 · 月 · 影 · 兒` (*year, age, moon, shadow, child*)** and **`的 · 你 · 字 · 聲 · 我 · 音` (*'s, you, word, voice, me, sound*)**.
 
-### 6. Does *meaning* move the anti-echo? (`perturb/` — MiMo V2.6 Flash, **running**)
+### 6. Does *meaning* move the anti-echo? (`perturb/` — MiMo V2.6 Flash; **done — and it caught a statistics bug**)
 - The follow-up to finding 2, and the experiment an outside thread proposed for her: **shuffle one of her 96 semantic drawers across her 384 characters** (keep the row's statistics, destroy its filing) and watch what breaks.
-- Stage 1 ranks all 96 drawers by how much her next-token distribution moves over a fixed 3,000-position corpus. Stage 2 re-runs the adjacent-rime sweep under the top drawers — the sharp question being whether the anti-echo lives *only* in the sound rows `D[96:128]` (as the "disambiguator, not a rhymer" story predicts) or whether meaning can move it too.
-- **Smoke test (small n, anecdote):** the drawers that moved her most were not Feelings or Love but **"Stops and sighs"** (2× second place), **"Where a line ends"**, and **"How a sentence ends."** The most influential semantics in a poetry model appear to be her punctuation.
-- First full run on the Dumpster server; results will land in `perturb/` when it finishes. Script and method are committed now so the experiment ships with its question even before the answer does.
+- **Stage 1 stands, and was independently replicated:** "Stops and sighs" leads by 1.7× (KL 0.058), three of the top five are about where lines and sentences end — *the most influential semantics in a poetry model are her punctuation.* **Opus 5.6 repeated it two other ways** (shut-to-nought + double shuffle, 11,942 positions in 461 poems, `copy-head/drawers.csv`): same top three both ways; the drawer she needs least is *Lonely*.
+- **Stage 2 caught our own bug.** The two *inert* control drawers (stage-1 KL 0.0004) came out "significant" at `P = 0.001` / `0.009` — the pair-level binomial massively understates variance; the independent unit is the poem. All Stage-2 P-values were withdrawn the moment we saw it, which is what primed us to take Sol's bootstrap critique of finding 2 seriously. The meaning-vs-sound question itself stays open, pending a fixed-context rerun (n ≥ 400 per arm, poem-level resampling).
+- Method, full log, and honest verdict: `perturb/RESULTS.md`.
 
 ### 7. Every loop comes out of her copy head (`copy-head/` — Opus 5.6)
 - Take the copy head out of a copy of her and she never loops, in 2,880 goes. She loses nearly nine refrains in ten as well. Sol's setting clears about nine loops in ten and keeps about half the refrains, on three lots of dice. (His heat passes his five marks without the reset too, and the "10% loops" the page's setting got the first time was a lucky roll. It's 12 to 15 on the three in here.)
